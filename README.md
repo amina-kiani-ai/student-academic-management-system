@@ -82,23 +82,23 @@ GUI Screenshots
 
 1. Home Page
 
-![Home Page](screenshots/home.png)
+![Home Page](home.png)
 
 2. Student Management
 
-![Student Management](screenshots/page2.png)
+![Student Management](page2.png)
 
 3. Course Management
 
-![Course Management](screenshots/page3.png)
+![Course Management](page3.png)
 
 4. Registration & Marks
 
-![Registration and Marks](screenshots/page4.png)
+![Registration and Marks](page4.png)
 
 5. Academic Transcript / GPA & CGPA
 
-![Academic Transcript and GPA CGPA](screenshots/page5.png)
+![Academic Transcript and GPA CGPA](page5.png)
 
 Python Concepts Used
 
