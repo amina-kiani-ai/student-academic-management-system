@@ -128,30 +128,42 @@ def open_student_management():
 
     # Load students
     def load_students():
+      try:
+        data = read_project_data()
+        return data.get("students", {})
 
-        try:
-            with open("data.json", "r") as file:
-                data = json.load(file)
-
-            return data.get("students", {})
-
-        except (FileNotFoundError, json.JSONDecodeError):
-            return {}
-
+      except (FileNotFoundError, json.JSONDecodeError, OSError) as error:
+        messagebox.showerror(
+            "File Error",
+            f"Could not load student records.\n{error}"
+        )
+        return {}
     # Save students without disturbing courses
     def save_students(students):
 
         try:
-            with open("data.json", "r") as file:
-                data = json.load(file)
+            data = read_project_data()
 
-        except (FileNotFoundError, json.JSONDecodeError):
-            data = {"students": {}, "courses": {}}
+            data["students"] = students
 
-        data["students"] = students
+            file_path = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "data.json"
+            )
 
-        with open("data.json", "w") as file:
-            json.dump(data, file, indent=4)
+            with open(file_path, "w") as file:
+                json.dump(data, file, indent=4)
+
+            return True
+
+        except (FileNotFoundError, json.JSONDecodeError, OSError) as error:
+
+            messagebox.showerror(
+                "File Error",
+                f"Could not save student records.\n{error}"
+            )
+
+            return False
 
     # Heading
     tk.Label(
@@ -302,7 +314,8 @@ def open_student_management():
             "registrations": {}
         }
 
-        save_students(students)
+        if not save_students(students):
+            return
 
         id_entry.delete(0, tk.END)
         name_entry.delete(0, tk.END)
@@ -387,7 +400,8 @@ def open_student_management():
             if student_id in students:
 
                 del students[student_id]
-                save_students(students)
+                if not save_students(students):
+                    return
                 display_students()
 
                 messagebox.showinfo(
@@ -495,18 +509,16 @@ def open_course_management():
     def load_data():
 
         try:
-            data = read_project_data()
-            return data
+            return read_project_data()
 
-            return data
-
-        except (FileNotFoundError, json.JSONDecodeError):
+        except (FileNotFoundError, json.JSONDecodeError, OSError) as error:
 
             messagebox.showerror(
                 "File Error",
-                "Could not load data.json.",
+                f"Could not load data.json.\n\n{error}",
                 parent=course_window
             )
+
             return None
 
     # Load courses
@@ -522,27 +534,33 @@ def open_course_management():
     # Save courses without disturbing students
     def save_courses(courses):
 
-        data = load_data()
+     data = load_data()
 
-        if data is None:
-            return False
+     if data is None:
+        return False
 
-        data["courses"] = courses
+     data["courses"] = courses
 
-        try:
-            with open("data.json", "w") as file:
-                json.dump(data, file, indent=4)
+     try:
+        file_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "data.json"
+        )
 
-            return True
+        with open(file_path, "w") as file:
+            json.dump(data, file, indent=4)
 
-        except OSError:
+        return True
 
-            messagebox.showerror(
-                "Save Error",
-                "Could not save course records.",
-                parent=course_window
-            )
-            return False
+     except (OSError, json.JSONDecodeError) as error:
+
+        messagebox.showerror(
+            "File Error",
+            f"Could not save courses.\n{error}",
+            parent=course_window
+        )
+
+        return False
 
     # Heading
     tk.Label(
@@ -934,35 +952,44 @@ def open_registration_management():
     registration_window.resizable(True, True)
 
     # Load complete data
+    # Load complete data
     def load_data():
-      try:
-        return read_project_data()
-      except (FileNotFoundError, json.JSONDecodeError, OSError) as error:
-        messagebox.showerror(
-            "File Error",
-            f"Could not load data.json.\n\n{error}",
-            parent=registration_window
-        )
-      return None
 
+        try:
+            return read_project_data()
+
+        except (FileNotFoundError, json.JSONDecodeError, OSError) as error:
+
+            messagebox.showerror(
+                "File Error",
+                f"Could not load data.json.\n\n{error}",
+                parent=registration_window
+            )
+
+            return None
+
+    # Save complete data without losing existing records
     # Save complete data without losing existing records
     def save_data(data):
 
-        try:
-            with open("data.json", "w") as file:
-                json.dump(data, file, indent=4)
+     try:
+        file_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "data.json"
+        )
 
-            return True
+        with open(file_path, "w") as file:
+            json.dump(data, file, indent=4)
 
-        except OSError:
+     except OSError as error:
+        messagebox.showerror(
+            "File Error",
+            f"Could not save data.json.\n\n{error}",
+            parent=registration_window
+        )
+        return False
 
-            messagebox.showerror(
-                "Save Error",
-                "Could not save registration records.",
-                parent=registration_window
-            )
-            return False
-
+     return True
     # Heading
     tk.Label(
         registration_window,
@@ -2183,3 +2210,6 @@ tk.Label(
 # ==========================================
 
 root.mainloop()
+
+
+    
