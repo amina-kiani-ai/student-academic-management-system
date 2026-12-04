@@ -1,0 +1,107 @@
+{
+    "students": {
+        "101": {
+            "name": "Amina Kiani",
+            "department": "Artificial Intelligence",
+            "registrations": {
+                "Fall 2026": {
+                    "CS101": {
+                        "marks": 95.0
+                    },
+                    "CS102": {
+                        "marks": 75.0
+                    }
+                },
+                "Spring 2027": {
+                    "CS103": {
+                        "marks": 85.0
+                    },
+                    "CS104": {
+                        "marks": 45.0
+                    }
+                }
+            }
+        },
+        "102": {
+            "name": "Ali Ahmed",
+            "department": "Computer Science",
+            "registrations": {
+                "Fall 2026": {
+                    "CS101": {
+                        "marks": 80.0
+                    },
+                    "CS103": {
+                        "marks": 70.0
+                    }
+                }
+            }
+        },
+        "103": {
+            "name": "Sara Khan",
+            "department": "Software Engineering",
+            "registrations": {
+                "Fall 2026": {
+                    "CS102": {
+                        "marks": 60.0
+                    },
+                    "CS104": {
+                        "marks": 88.0
+                    }
+                }
+            }
+        },
+        "104": {
+            "name": "Usman Malik",
+            "department": "Artificial Intelligence",
+            "registrations": {
+                "Fall 2026": {
+                    "CS101": {
+                        "marks": 95.0
+                    },
+                    "CS104": {
+                        "marks": 55.0
+                    }
+                }
+            }
+        },
+        "105": {
+            "name": "Fatima Noor",
+            "department": "Data Science",
+            "registrations": {
+                "Fall 2026": {
+                    "CS102": {
+                        "marks": 82.0
+                    }
+                },
+                "Spring 2027": {
+                    "CS103": {
+                        "marks": 92.0
+                    }
+                },
+                "fall 2026": {
+                    "CS104": {
+                        "marks": 90.0
+                    }
+                }
+            }
+        }
+    },
+    "courses": {
+        "CS101": {
+            "title": "Python Programming",
+            "credit_hours": 3
+        },
+        "CS102": {
+            "title": "Data Mining",
+            "credit_hours": 4
+        },
+        "CS103": {
+            "title": "Artificial Intelligence",
+            "credit_hours": 3
+        },
+        "CS104": {
+            "title": "Mathematics",
+            "credit_hours": 2
+        }
+    }
+}
