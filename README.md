@@ -38,11 +38,11 @@ Project Structure
 ├── README.md
 │
 └── screenshots/
-    ├── Home.png
-    ├── Page2.png
-    ├── Page3.png
-    ├── Page4.png
-    └── Page5.png
+    ├── home.png
+    ├── page2.png
+    ├── page3.png
+    ├── page4.png
+    └── page5.png
 
 How to Run the Project
 
@@ -82,23 +82,23 @@ GUI Screenshots
 
 1. Home Page
 
-"Home Page" (screenshots/home.png)
+![Home Page](screenshots/home.png)
 
 2. Student Management
 
-"Student Management" (screenshots/page2.png)
+![Student Management](screenshots/page2.png)
 
 3. Course Management
 
-"Course Management" (screenshots/page3.png)
+![Course Management](screenshots/page3.png)
 
 4. Registration & Marks
 
-"Registration and Marks" (screenshots/page4.png)
+![Registration and Marks](screenshots/page4.png)
 
 5. Academic Transcript / GPA & CGPA
 
-"Academic Transcript and GPA CGPA" (screenshots/page5.png)
+![Academic Transcript and GPA CGPA](screenshots/page5.png)
 
 Python Concepts Used
 
